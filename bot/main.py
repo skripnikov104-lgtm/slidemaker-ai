@@ -4,7 +4,7 @@ import os
 from aiogram import Bot, Dispatcher
 from dotenv import load_dotenv
 
-from bot.handlers import start, menu
+from bot.handlers import start, menu, create
 
 
 async def main():
@@ -22,7 +22,7 @@ async def main():
 
     dp.include_router(start.router)
     dp.include_router(menu.router)
-
+    dp.include_router(create.router)
     print("SlideMaker AI запущен!")
 
     try:

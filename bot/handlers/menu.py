@@ -36,3 +36,28 @@ async def help_handler(message: Message):
         "SlideMaker AI — помощник для создания презентаций.\n\n"
         "Используй меню, чтобы начать работу."
     )
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.types import Message
+
+router = Router()
+
+
+@router.message(Command("menu"))
+async def show_menu(message: Message):
+    await message.answer(
+            "SlideMaker AI\n\n"
+                    "Доступные команды:\n"
+                            "/create — создать презентацию\n"
+                                    "/projects — мои проекты\n"
+                                            "/templates — шаблоны\n"
+                                                    "/help — помощь"
+                                                        )
+
+
+                                                        @router.message(Command("help"))
+                                                        async def show_help(message: Message):
+                                                            await message.answer(
+                                                                    "Я помогу тебе создавать презентации.\n"
+                                                                            "Скоро здесь появится полноценный AI-генератор!"
+                                                                                )
